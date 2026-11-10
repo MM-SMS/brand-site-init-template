@@ -6,9 +6,8 @@ import {
   LegalLink,
   LegalMail,
   LegalCallout,
-  TradeNameNotice,
 } from '@/components/legal/legal-body'
-import { BRAND, LEGAL, CONTACT_URL, PRIVACY_URL, SITE_URL, UNSUBSCRIBE_URL } from '@/lib/constants'
+import { ADDRESS_LINE, BRAND, LEGAL, PRIVACY_URL, SITE_URL, UNSUBSCRIBE_URL } from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: `Terms & Conditions — ${BRAND.name}`,
@@ -68,7 +67,7 @@ export default function TermsPage() {
             the {BRAND.name} brand (collectively, the &quot;Services&quot;).
           </p>
           <p>
-            The Services are operated by {LEGAL.entityName}, doing business as {BRAND.name} (&quot;
+            The Services are run by {LEGAL.entityName} (&quot;
             {BRAND.name},&quot; &quot;we,&quot; &quot;us,&quot; or &quot;our&quot;). These Terms
             incorporate our <LegalLink href="/privacy">Privacy Policy</LegalLink> and any additional
             rules, disclosures, or terms presented for a specific feature.
@@ -81,11 +80,13 @@ export default function TermsPage() {
           <LegalSection id="who-we-are" title="1. Who We Are">
             <LegalList
               items={[
-                `Brand / trade name: ${BRAND.name}`,
+                `Brand: ${BRAND.name}`,
                 `Operator: ${LEGAL.entityName}`,
                 `Legal form: ${LEGAL.legalForm}`,
                 `State and country of formation: ${LEGAL.state}, ${LEGAL.country}`,
-                `Principal address: ${LEGAL.principalAddress}`,
+                ADDRESS_LINE,
+                `Registered agent: ${LEGAL.registeredAgent}, ${LEGAL.registeredAgentAddress}`,
+                `Authorized person: ${LEGAL.authorizedPerson}`,
                 `Website: ${SITE_URL}`,
                 `Email: ${BRAND.contactEmail}`,
                 ...(LEGAL.contactPhone ? [`Phone: ${LEGAL.contactPhone}`] : []),
@@ -524,21 +525,13 @@ export default function TermsPage() {
           </LegalSection>
 
           <LegalSection id="contact" title="22. Contact">
-            <p>Questions about these Terms may be sent to:</p>
-            <LegalList
-              items={[
-                `Brand: ${BRAND.name}`,
-                `Legal entity: ${LEGAL.entityName}`,
-                `Principal address: ${LEGAL.principalAddress}`,
-                `Email: ${BRAND.contactEmail}`,
-                ...(LEGAL.contactPhone ? [`Phone: ${LEGAL.contactPhone}`] : []),
-                `Website: ${SITE_URL}`,
-                `Contact page: ${CONTACT_URL}`,
-              ]}
-            />
+            {/* Company details live once, in section 1 — no second copy here (brands restyle this). */}
+            <p>
+              Questions about these Terms may be sent to <LegalMail email={BRAND.contactEmail} />, by
+              post to the address in section 1, or through our{' '}
+              <LegalLink href="/contact">contact page</LegalLink>.
+            </p>
           </LegalSection>
-
-          <TradeNameNotice />
         </LegalBody>
     </div>
   )

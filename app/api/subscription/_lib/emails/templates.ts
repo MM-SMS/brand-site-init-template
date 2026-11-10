@@ -8,7 +8,7 @@ import {
   TERMS_URL,
   SITE_URL,
 } from '../constants'
-import { BRAND, LEGAL } from '@/lib/constants'
+import { ADDRESS_LINE, BRAND, LEGAL } from '@/lib/constants'
 
 type SubscriptionType = 'email' | 'sms' | 'both'
 type Channel = 'email' | 'sms' | 'both'
@@ -48,7 +48,7 @@ function shell(content: string, showUnsubLink = true): string {
             <td style="border-top:1px solid ${BORDER};padding:20px 32px;background:#fafafa;">
               <p style="font-size:11px;color:${GRAY};margin:0 0 6px;">
                 ${BRAND_NAME} · ${LEGAL_ENTITY}<br />
-                ${LEGAL.principalAddress}
+                ${ADDRESS_LINE}
               </p>
               ${
                 showUnsubLink

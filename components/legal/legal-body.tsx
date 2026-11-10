@@ -60,28 +60,3 @@ export function LegalCallout({ children }: { children: React.ReactNode }) {
     </p>
   )
 }
-
-export function TradeNameNotice() {
-  return (
-    <LegalSection id="trade-name" title="Trade Name / DBA Notice">
-      <p>
-        {BRAND.domain} (the &quot;Site&quot;) is operated under the trade name &quot;{BRAND.name}&quot; by:
-      </p>
-      <LegalList
-        items={[
-          `Legal entity: ${LEGAL.entityName}`,
-          `Trade name / DBA: ${BRAND.name}`,
-          `Legal form: ${LEGAL.legalForm}`,
-          `State and country of formation: ${LEGAL.state}, ${LEGAL.country}`,
-          `Principal address: ${LEGAL.principalAddress}`,
-          `Mailing address: ${LEGAL.mailingAddress}`,
-          `Registered agent: ${LEGAL.registeredAgent}`,
-          `Registered agent address: ${LEGAL.registeredAgentAddress}`,
-          `Authorized person: ${LEGAL.authorizedPerson}`,
-          `Contact email: ${BRAND.contactEmail}`,
-          ...(LEGAL.contactPhone ? [`Contact phone: ${LEGAL.contactPhone}`] : []),
-        ]}
-      />
-    </LegalSection>
-  )
-}

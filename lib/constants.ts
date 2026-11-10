@@ -30,6 +30,15 @@ export const LEGAL = {
   privacyEmail: 'privacy@example.com',
 }
 
+/**
+ * Principal and mailing address on ONE line, wherever they are shown (legal pages, contact,
+ * footer, emails). Same address -> "Principal & mailing address: X"; different -> both on one line.
+ */
+export const ADDRESS_LINE =
+  LEGAL.principalAddress === LEGAL.mailingAddress
+    ? `Principal & mailing address: ${LEGAL.principalAddress}`
+    : `Principal address: ${LEGAL.principalAddress} · Mailing address: ${LEGAL.mailingAddress}`
+
 export const SITE_URL = `https://${BRAND.domain}`
 export const UNSUBSCRIBE_URL = `${SITE_URL}/unsubscribe`
 export const CONTACT_URL = `${SITE_URL}/contact`

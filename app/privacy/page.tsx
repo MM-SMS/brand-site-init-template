@@ -5,9 +5,8 @@ import {
   LegalList,
   LegalLink,
   LegalMail,
-  TradeNameNotice,
 } from '@/components/legal/legal-body'
-import { BRAND, LEGAL, CONTACT_URL, PRIVACY_URL, SITE_URL, UNSUBSCRIBE_URL } from '@/lib/constants'
+import { ADDRESS_LINE, BRAND, LEGAL, SITE_URL, UNSUBSCRIBE_URL } from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: `Privacy Policy — ${BRAND.name}`,
@@ -62,7 +61,7 @@ export default function PrivacyPage() {
             &quot;Services&quot;).
           </p>
           <p>
-            {BRAND.name} is operated by {LEGAL.entityName}, doing business as {BRAND.name}. The Services
+            {BRAND.name} is run by {LEGAL.entityName}, a {LEGAL.state} limited liability company. The Services
             are primarily intended for users in the United States. By using the Services, you acknowledge
             the practices described in this Privacy Policy.
           </p>
@@ -70,10 +69,12 @@ export default function PrivacyPage() {
           <LegalSection id="who-we-are" title="1. Who We Are and How to Contact Us">
             <LegalList
               items={[
-                `Operator: ${LEGAL.entityName}, d/b/a ${BRAND.name}`,
+                `Operator: ${LEGAL.entityName}`,
                 `Legal form: ${LEGAL.legalForm}`,
                 `State and country of formation: ${LEGAL.state}, ${LEGAL.country}`,
-                `Principal address: ${LEGAL.principalAddress}`,
+                ADDRESS_LINE,
+                `Registered agent: ${LEGAL.registeredAgent}, ${LEGAL.registeredAgentAddress}`,
+                `Authorized person: ${LEGAL.authorizedPerson}`,
                 `Website: ${SITE_URL}`,
                 `General contact email: ${BRAND.contactEmail}`,
                 `Privacy email: ${LEGAL.privacyEmail}`,
@@ -444,22 +445,13 @@ export default function PrivacyPage() {
           </LegalSection>
 
           <LegalSection id="contact" title="15. Contact Us">
-            <p>Questions, requests, or concerns about this Privacy Policy may be sent to:</p>
-            <LegalList
-              items={[
-                `Brand: ${BRAND.name}`,
-                `Legal entity: ${LEGAL.entityName}`,
-                `Principal address: ${LEGAL.principalAddress}`,
-                `Email: ${LEGAL.privacyEmail}`,
-                ...(LEGAL.contactPhone ? [`Phone: ${LEGAL.contactPhone}`] : []),
-                `Website: ${SITE_URL}`,
-                `Privacy Policy: ${PRIVACY_URL}`,
-                `Contact page: ${CONTACT_URL}`,
-              ]}
-            />
+            {/* Company details live once, in section 1 — no second copy here (brands restyle this). */}
+            <p>
+              Questions, requests, or concerns about this Privacy Policy may be sent to{' '}
+              <LegalMail email={LEGAL.privacyEmail} />, by post to the address in section 1, or through
+              our <LegalLink href="/contact">contact page</LegalLink>.
+            </p>
           </LegalSection>
-
-          <TradeNameNotice />
         </LegalBody>
     </div>
   )
