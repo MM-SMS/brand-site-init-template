@@ -58,7 +58,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 1. **`lib/constants.ts`**
    - `BRAND` — name, tagline, description, contactEmail, domain, legalEntity
-   - `LEGAL` — entity details, addresses, EIN, Privacy/Terms dates, privacy/copyright emails
+   - `LEGAL` — entity details, addresses (never the EIN), Privacy/Terms dates, privacy/copyright emails
    - URLs (`SITE_URL`, `/privacy`, `/terms`, …) and `NAV_LINKS` are derived from here
 2. **`app/globals.css`** — tokens such as `--background`, `--primary`, `--muted-foreground`
 3. **`app/layout.tsx`** — font (currently Inter) and metadata
