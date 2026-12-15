@@ -2,7 +2,6 @@
 
 import { useEffect, useState, type FormEvent } from 'react'
 import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
 import { CheckCircle, ArrowLeft, Mail, Bell, Shield } from 'lucide-react'
 import { SubscribeFormBody, validateSubscribeForm } from '@/components/forms/subscribe-form-body'
 import { Button } from '@/components/ui/button'
@@ -23,7 +22,6 @@ interface SubscribePageProps {
 }
 
 export default function SubscribePage({ formConfig }: SubscribePageProps) {
-  const searchParams = useSearchParams()
   const [formState, setFormState] = useState<FormState>('idle')
 
   const [firstName, setFirstName] = useState('')
@@ -39,13 +37,15 @@ export default function SubscribePage({ formConfig }: SubscribePageProps) {
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
   const [errors, setErrors] = useState<Record<string, string>>({})
 
+  // ?email= is read after mount (not with useSearchParams) so the form stays in the server HTML
+  // that carrier opt-in reviewers read without JavaScript.
   useEffect(() => {
-    const prefill = searchParams.get('email')
+    const prefill = new URLSearchParams(window.location.search).get('email')
     if (prefill) {
       setEmail(prefill)
       setCbEmail(true)
     }
-  }, [searchParams])
+  }, [])
 
   const clearError = (key: string) =>
     setErrors((prev) => {
