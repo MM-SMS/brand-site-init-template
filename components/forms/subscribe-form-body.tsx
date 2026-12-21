@@ -93,6 +93,40 @@ function TermsPrivacyLinks() {
   )
 }
 
+/**
+ * A native checkbox drawn in the brand style: a real input, so keyboards, screen readers and opt-in reviewers see it.
+ * Toggle only in its onChange: an onClick on the label would fire twice.
+ */
+function ConsentBox({
+  checked,
+  onToggle,
+  invalid,
+  className,
+}: {
+  checked: boolean
+  onToggle: () => void
+  invalid?: boolean
+  className: string
+}) {
+  return (
+    <span className="relative mt-0.5 flex size-4 shrink-0">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={onToggle}
+        aria-invalid={invalid || undefined}
+        className={className}
+      />
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 flex items-center justify-center text-[10px] font-bold leading-none text-primary-foreground opacity-0 peer-checked:opacity-100"
+      >
+        ✓
+      </span>
+    </span>
+  )
+}
+
 export function SubscribeFormBody({
   firstName,
   setFirstName,
@@ -149,7 +183,7 @@ export function SubscribeFormBody({
 
   const checkboxClass = (checked: boolean, hasError?: boolean) =>
     cn(
-      'size-4 shrink-0 mt-0.5 rounded border transition-colors flex items-center justify-center',
+      'peer m-0 size-4 cursor-pointer appearance-none rounded border transition-colors',
       checked
         ? 'border-primary bg-primary text-primary-foreground'
         : hasError
@@ -288,16 +322,16 @@ export function SubscribeFormBody({
 
           {show('cbEmail') && (
             <>
-              <label
-                className="group flex cursor-pointer items-start gap-3"
-                onClick={() => {
-                  setCbEmail((v) => !v)
-                  clearError('cbEmail')
-                }}
-              >
-                <div className={checkboxClass(cbEmail, !!errors.cbEmail)}>
-                  {cbEmail && <span className="text-[10px] font-bold">✓</span>}
-                </div>
+              <label className="group flex cursor-pointer items-start gap-3">
+                <ConsentBox
+                  checked={cbEmail}
+                  invalid={!!errors.cbEmail}
+                  className={checkboxClass(cbEmail, !!errors.cbEmail)}
+                  onToggle={() => {
+                    setCbEmail((v) => !v)
+                    clearError('cbEmail')
+                  }}
+                />
                 <span
                   className={cn(
                     'text-sm leading-snug',
@@ -316,16 +350,16 @@ export function SubscribeFormBody({
 
           {show('cbSms') && (
             <>
-              <label
-                className="group flex cursor-pointer items-start gap-3"
-                onClick={() => {
-                  setCbSms((v) => !v)
-                  clearError('cbSms')
-                }}
-              >
-                <div className={checkboxClass(cbSms, !!errors.cbSms)}>
-                  {cbSms && <span className="text-[10px] font-bold">✓</span>}
-                </div>
+              <label className="group flex cursor-pointer items-start gap-3">
+                <ConsentBox
+                  checked={cbSms}
+                  invalid={!!errors.cbSms}
+                  className={checkboxClass(cbSms, !!errors.cbSms)}
+                  onToggle={() => {
+                    setCbSms((v) => !v)
+                    clearError('cbSms')
+                  }}
+                />
                 <span
                   className={cn(
                     'text-sm leading-snug text-muted-foreground',
@@ -344,16 +378,16 @@ export function SubscribeFormBody({
 
           {show('cbMarketing') && (
             <>
-              <label
-                className="group flex cursor-pointer items-start gap-3"
-                onClick={() => {
-                  setCbMarketing((v) => !v)
-                  clearError('cbMarketing')
-                }}
-              >
-                <div className={checkboxClass(cbMarketing, !!errors.cbMarketing)}>
-                  {cbMarketing && <span className="text-[10px] font-bold">✓</span>}
-                </div>
+              <label className="group flex cursor-pointer items-start gap-3">
+                <ConsentBox
+                  checked={cbMarketing}
+                  invalid={!!errors.cbMarketing}
+                  className={checkboxClass(cbMarketing, !!errors.cbMarketing)}
+                  onToggle={() => {
+                    setCbMarketing((v) => !v)
+                    clearError('cbMarketing')
+                  }}
+                />
                 <span
                   className={cn(
                     'text-sm leading-snug text-muted-foreground',
@@ -376,16 +410,16 @@ export function SubscribeFormBody({
 
           {show('cbTerms') && (
             <>
-              <label
-                className="group flex cursor-pointer items-start gap-3"
-                onClick={() => {
-                  setCbTerms((v) => !v)
-                  clearError('cbTerms')
-                }}
-              >
-                <div className={checkboxClass(cbTerms, !!errors.cbTerms)}>
-                  {cbTerms && <span className="text-[10px] font-bold">✓</span>}
-                </div>
+              <label className="group flex cursor-pointer items-start gap-3">
+                <ConsentBox
+                  checked={cbTerms}
+                  invalid={!!errors.cbTerms}
+                  className={checkboxClass(cbTerms, !!errors.cbTerms)}
+                  onToggle={() => {
+                    setCbTerms((v) => !v)
+                    clearError('cbTerms')
+                  }}
+                />
                 <span
                   className={cn(
                     'text-sm leading-snug',
