@@ -127,7 +127,7 @@ export default function PrivacyPage() {
             <p>We may receive information from:</p>
             <LegalList
               items={[
-                'Vendors that help operate the Services, including hosting, content management, security, fraud prevention, analytics, forms, customer support, email delivery (such as Resend), SMS delivery (such as Textbelt), captcha verification (such as Cloudflare Turnstile), and data storage providers.',
+                'Vendors that help operate the Services, including hosting, content management, security, fraud prevention, analytics, forms, customer support, email delivery (such as Resend), SMS delivery, captcha verification (such as Cloudflare Turnstile), and data storage providers.',
                 'Advertising, attribution, and measurement partners, if enabled, which may provide aggregated, pseudonymous, or event-level reporting about traffic, engagement, and campaign performance.',
                 'Partners or advertisers when you expressly request, authorize, or initiate a connection, including through a clearly disclosed co-branded form or other user-directed request.',
                 'Publicly available sources and lawful business sources, where permitted by law.',
